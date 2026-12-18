@@ -11,7 +11,7 @@ import zipfile
 import urllib.request
 
 BUNDLE_DIR = "ui_ready_bundle"
-BUNDLE_URL = "https://github.com/AmeyPat07/maharashtra-digital-climate-twin.git/releases/latest/download/ui_ready_bundle.zip"
+BUNDLE_URL = "https://github.com/AmeyPat07/maharashtra-digital-climate-twin/releases/latest/download/ui_ready_bundle.zip"
 
 if not os.path.exists(BUNDLE_DIR):
     print("Downloading ui_ready_bundle from GitHub Releases...")
