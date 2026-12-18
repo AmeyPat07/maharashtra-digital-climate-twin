@@ -18,7 +18,7 @@ if not os.path.exists(BUNDLE_DIR):
     urllib.request.urlretrieve(BUNDLE_URL, "bundle.zip")
     with zipfile.ZipFile("bundle.zip") as z:
         z.extractall(".")
-    os.remove("bundle.zip")
+    os.remove("bundle.zip") if os.path.exists("bundle.zip") else None
     print("Bundle ready.")
 import streamlit as st
 
