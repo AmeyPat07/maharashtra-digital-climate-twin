@@ -10,19 +10,16 @@ import os
 import zipfile
 import urllib.request
 
-# Ensure large data bundle is downloaded on cloud server startup
 BUNDLE_DIR = "ui_ready_bundle"
-BUNDLE_URL = "https://github.com/Kylekad26/Maharashtra-Digital-Climate-Twin/releases/latest/download/ui_ready_bundle.zip"
+BUNDLE_URL = "https://github.com/AmeyPat07/maharashtra-digital-climate-twin.git/releases/latest/download/ui_ready_bundle.zip"
 
 if not os.path.exists(BUNDLE_DIR):
-    print("ui_ready_bundle not found. Downloading release asset...")
-    zip_path = "ui_ready_bundle.zip"
-    urllib.request.urlretrieve(BUNDLE_URL, zip_path)
-    with zipfile.ZipFile(zip_path, "r") as zip_ref:
-        zip_ref.extractall(".")
-    if os.path.exists(zip_path):
-        os.remove(zip_path)
-    print("Bundle unpacked successfully!")
+    print("Downloading ui_ready_bundle from GitHub Releases...")
+    urllib.request.urlretrieve(BUNDLE_URL, "bundle.zip")
+    with zipfile.ZipFile("bundle.zip") as z:
+        z.extractall(".")
+    os.remove("bundle.zip")
+    print("Bundle ready.")
 import streamlit as st
 
 from dashboard.common.intro import mark_app_ready, show_intro_once
