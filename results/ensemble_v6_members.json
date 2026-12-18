@@ -1,0 +1,26 @@
+{
+ "members": [
+  "hub_s1",
+  "hub_s2",
+  "hub_s3",
+  "hub_s4",
+  "hub_s5",
+  "hub_s6",
+  "hub_s7",
+  "hub_s8"
+ ],
+ "class_name": "ResUNet",
+ "checkpoints": {
+  "hub_s1": "hub_s1_best.pt",
+  "hub_s2": "hub_s2_best.pt",
+  "hub_s3": "hub_s3_best.pt",
+  "hub_s4": "hub_s4_best.pt",
+  "hub_s5": "hub_s5_best.pt",
+  "hub_s6": "hub_s6_best.pt",
+  "hub_s7": "hub_s7_best.pt",
+  "hub_s8": "hub_s8_best.pt"
+ },
+ "loss": "Huber(delta 0.5) on rain, MSE on tmax/tmin, residual output",
+ "rain_scale_k_val_fitted": 1.1636340618133545,
+ "note": "rain_scale optional: unbiased totals, costs ~+0.11 rain MAE"
+}

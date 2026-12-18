@@ -1,0 +1,12 @@
+fig6_1_loss_function.png
+Figure 6.1: Change in validation error for each loss variant, relative to squared error with equal weights (average of two networks each). The adopted setting is shaded. The d25 and d100 thresholds are inferred from run labels.
+
+fig6_2_heavy_rain_design.png
+Figure 6.2: Bias on cells where observed rain exceeded 15.5 mm and 64.5 mm for each rain-model variant (validation period). Labels give the loss weights for the two thresholds; probability weight is 0.3 unless stated. Rows are single networks except the last. The adopted setting is shaded orange and the final model teal.
+
+fig6_3_heavy_rain_detection.png
+Figure 6.3: Critical success index for heavy-rain detection on the test period. Bars are estimates and whiskers 95% block-bootstrap intervals. The final system is shaded.
+
+fig6_4_season_region.png
+Figure 6.4: Rain gain over persistence by season (left of the dotted line) and latitude band (right), test period. The improvement of the final system over the earlier ensemble comes from outside the monsoon.
+

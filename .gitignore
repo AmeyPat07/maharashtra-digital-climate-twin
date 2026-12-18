@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
+*.html
+# large data / weights: distribute separately (see docs/DATA.md)
+ui_ready_bundle/
+old bundle/
+cds_files/
+*.pt
+*.npy
+*.npz
+
+data/
+regression_current.txt
+
+# release assets
+*.zip
+
+.claude/

@@ -1,0 +1,21 @@
+=== REGRESSION CHECK ===
+Mask counts: mask.npy=2628, mask_v3.npy=2717
+District count: 36
+date_to_index(2025-05-21): 1236
+Malshiras (2025-05-21) rain uncorrected: 21.3
+Malshiras (2025-05-21) rain corrected: 24.8
+Malshiras (2025-05-21) actual rain: 50.9
+Malshiras (2025-05-21) tmax: 30.45
+Malshiras (2025-05-21) tmin: 23.73
+Solapur summary (2025-05-21): tmax=30.82, tmin=24.05, rain=18.03, actual_tmax=29.47, actual_tmin=23.76, actual_rain=31.34
+Mumbai summary (2025-05-21): tmax=31.33, tmin=27.85, rain=9.91, actual_tmax=31.54, actual_tmin=27.11, actual_rain=26.97, approx=False
+Extremes 2024 Very hot days: actual=438, caught=341, false_alarms=76
+Extremes 2025 Heavy rain days [corr ON]: actual=69, caught=12, false_alarms=13
+Extremes 2025 Heavy rain days [corr OFF]: actual=69, caught=7, false_alarms=6
+Results model MAE: tmax=0.687, tmin=0.506, rain=2.395
+Results persistence MAE: tmax=0.899, tmin=0.668, rain=3.075
+Chart Malshiras 2025-05-20: actual=45.1, forecast=5.7
+Chart Malshiras 2025-05-21: actual=50.9, forecast=21.3
+Why forecast: yesterday=34.70, forecast=33.70, change=-1.00
+Why forecast top three shares: [("Last week's rainfall", np.float64(33.1)), ("Last week's daytime highs", np.float64(27.4)), ('Air humidity', np.float64(10.7))]
+
