@@ -1,3 +1,14 @@
+---
+title: Maharashtra Digital Climate Twin
+emoji: 🌦️
+colorFrom: blue
+colorTo: indigo
+sdk: streamlit
+sdk_version: 1.40.0
+app_file: app.py
+pinned: false
+---
+
 # Maharashtra Digital Climate Twin
 
 **Next-day temperature and rainfall forecasts for Maharashtra, with an interactive dashboard.**
