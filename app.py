@@ -36,15 +36,21 @@ def prepare_bundle():
             return False, f"Downloaded zip is too small ({size_mb:.1f} MB). Check your GitHub Release."
 
         with zipfile.ZipFile("bundle.zip") as z:
+            all_files = z.namelist()
             z.extractall("temp_extract")
 
+        found = False
         for root, dirs, files in os.walk("temp_extract"):
             if "clim.npz" in files:
-                # Move contents to BUNDLE_DIR
                 if not os.path.exists(BUNDLE_DIR):
                     os.makedirs(BUNDLE_DIR)
                 for item in os.listdir(root):
-                    shutil.move(os.path.join(root, item), os.path.join(BUNDLE_DIR, item))
+                    dest = os.path.join(BUNDLE_DIR, item)
+                    if os.path.exists(dest):
+                        if os.path.isdir(dest): shutil.rmtree(dest)
+                        else: os.remove(dest)
+                    shutil.move(os.path.join(root, item), dest)
+                found = True
                 break
 
         if os.path.exists("temp_extract"):
@@ -52,9 +58,11 @@ def prepare_bundle():
         if os.path.exists("bundle.zip"):
             os.remove("bundle.zip")
 
-        if os.path.exists(target_file):
+        if found:
             return True, ""
-        return False, "clim.npz not found in zip structure."
+
+        example_files = ", ".join(all_files[:10])
+        return False, f"clim.npz not found. Zip has {len(all_files)} files. Ex: {example_files}"
     except Exception as e:
         return False, str(e)
 
