@@ -10,16 +10,26 @@ import os
 import zipfile
 import urllib.request
 
+import shutil
+
 BUNDLE_DIR = "ui_ready_bundle"
 BUNDLE_URL = "https://github.com/AmeyPat07/maharashtra-digital-climate-twin/releases/latest/download/ui_ready_bundle.zip"
 
-if not os.path.exists(BUNDLE_DIR):
+# Check if bundle exists AND is complete (contains clim.npz)
+if not os.path.exists(BUNDLE_DIR) or not os.path.exists(os.path.join(BUNDLE_DIR, "clim.npz")):
+    if os.path.exists(BUNDLE_DIR):
+        print("Bundle folder exists but is incomplete. Deleting and redownloading...")
+        shutil.rmtree(BUNDLE_DIR)
+
     print("Downloading ui_ready_bundle from GitHub Releases...")
-    urllib.request.urlretrieve(BUNDLE_URL, "bundle.zip")
-    with zipfile.ZipFile("bundle.zip") as z:
-        z.extractall(".")
-    os.remove("bundle.zip") if os.path.exists("bundle.zip") else None
-    print("Bundle ready.")
+    try:
+        urllib.request.urlretrieve(BUNDLE_URL, "bundle.zip")
+        with zipfile.ZipFile("bundle.zip") as z:
+            z.extractall(".")
+        os.remove("bundle.zip") if os.path.exists("bundle.zip") else None
+        print("Bundle ready.")
+    except Exception as e:
+        print(f"Download failed: {e}")
 import streamlit as st
 
 from dashboard.common.intro import mark_app_ready, show_intro_once
