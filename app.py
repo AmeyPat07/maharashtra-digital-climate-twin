@@ -34,11 +34,18 @@ def prepare_bundle():
         with zipfile.ZipFile("bundle.zip") as z:
             z.extractall(".")
 
-        if not os.path.exists(BUNDLE_DIR):
-            for item in os.listdir("."):
-                if item.startswith("ui_ready_bundle") and os.path.isdir(item):
-                    os.rename(item, BUNDLE_DIR)
-                    break
+        # Robustly find where clim.npz landed
+        found_path = ""
+        for root, dirs, files in os.walk("."):
+            if "clim.npz" in files:
+                found_path = root
+                break
+
+        if found_path and found_path != BUNDLE_DIR:
+            # If we already have a (possibly broken) BUNDLE_DIR, remove it
+            if os.path.exists(BUNDLE_DIR) and found_path != BUNDLE_DIR:
+                shutil.rmtree(BUNDLE_DIR)
+            os.rename(found_path, BUNDLE_DIR)
 
         if os.path.exists("bundle.zip"):
             os.remove("bundle.zip")
