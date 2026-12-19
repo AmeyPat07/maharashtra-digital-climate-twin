@@ -31,43 +31,24 @@ def prepare_bundle():
         with open("bundle.zip", "wb") as f:
             f.write(response.content)
 
-        size_mb = os.path.getsize("bundle.zip") / (1024 * 1024)
-        if size_mb < 300:
-            return False, f"Downloaded zip is too small ({size_mb:.1f} MB). Check your GitHub Release."
-
         with zipfile.ZipFile("bundle.zip") as z:
-            all_files = z.namelist()
-            z.extractall("temp_extract")
+            z.extractall(".")
 
-        found = False
-        for root, dirs, files in os.walk("temp_extract"):
-            # We found the actual data folder (not just an empty wrapper)
-            if "clim.npz" in files:
-                if not os.path.exists(BUNDLE_DIR):
-                    os.makedirs(BUNDLE_DIR)
-
-                # Move everything from THIS folder into BUNDLE_DIR
-                for item in os.listdir(root):
-                    source_item = os.path.join(root, item)
-                    dest_item = os.path.join(BUNDLE_DIR, item)
-
-                    if os.path.exists(dest_item):
-                        if os.path.isdir(dest_item): shutil.rmtree(dest_item)
-                        else: os.remove(dest_item)
-                    shutil.move(source_item, dest_item)
-                found = True
-                break
-
-        if os.path.exists("temp_extract"):
-            shutil.rmtree("temp_extract")
         if os.path.exists("bundle.zip"):
             os.remove("bundle.zip")
 
-        if found:
+        if os.path.exists(target_file):
             return True, ""
 
-        example_files = ", ".join(all_files[:10])
-        return False, f"clim.npz not found. Zip has {len(all_files)} files. Ex: {example_files}"
+        # Fallback if it extracted into root instead of the folder
+        if os.path.exists("clim.npz"):
+            os.makedirs(BUNDLE_DIR, exist_ok=True)
+            for item in ["data", "clim.npz", "model.pt", "model_defs.py", "stats.json"]:
+                if os.path.exists(item):
+                    shutil.move(item, os.path.join(BUNDLE_DIR, item))
+            return True, ""
+
+        return False, f"clim.npz not found at {target_file} after direct extraction."
     except Exception as e:
         return False, str(e)
 
