@@ -85,11 +85,13 @@ MODES = {
 # ---- Rendering ----
 def render_mode_switcher() -> None:
     """Row of buttons for choosing the tab; the current tab is drawn as the primary button."""
+    # Move the container inside a column to see if it helps with the "invisible wall"
+    st.write('<div class="mode-switcher-anchor"></div>', unsafe_allow_html=True)
     with st.container(key="mode_switcher"):
         cols = st.columns(len(MODES))
         for i, (key, label) in enumerate(MODES.items()):
             with cols[i]:
-                if st.button(label, type="primary" if st.session_state.mode == key else "secondary", use_container_width=True, key=f"mode_{key}"):
+                if st.button(label, type="primary" if st.session_state.mode == key else "secondary", use_container_width=True, key=f"mode_{key}_{st.session_state.mode}"):
                     st.session_state.mode = key
                     st.rerun()
 

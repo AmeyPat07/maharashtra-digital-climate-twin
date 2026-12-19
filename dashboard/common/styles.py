@@ -38,28 +38,15 @@ html, body, .stApp, [class*="css"] {
 /* ── Page chrome & Hide Deploy button ── */
 #MainMenu {visibility: hidden;}
 footer {visibility: hidden;}
-.stDeployButton, [data-testid="stAppDeployButton"] {
+.stDeployButton, [data-testid="stAppDeployButton"], [data-testid="stHeader"] {
     display: none !important;
 }
 
-/* Ensure the native header and toolbar are positioned cleanly without blocking content,
-   while keeping the expand/collapse sidebar button fully visible and clickable */
-[data-testid="stHeader"] {
-    background: transparent !important;
-    z-index: 1000001 !important;
-    pointer-events: none !important;
-}
-[data-testid="stHeader"] button, [data-testid="stHeader"] a {
-    pointer-events: auto !important;
-}
-[data-testid="stToolbar"] {
-    background: transparent !important;
-    pointer-events: none !important;
-}
-[data-testid="stToolbar"] button {
-    pointer-events: auto !important;
-}
-[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapseButton"] {
+[data-testid="stSidebarCollapseButton"], [data-testid="stExpandSidebarButton"] {
+    position: fixed !important;
+    top: 10px !important;
+    left: 10px !important;
+    z-index: 2147483647 !important;
     visibility: visible !important;
     display: inline-flex !important;
     background: var(--bg) !important;
@@ -67,19 +54,11 @@ footer {visibility: hidden;}
     border-radius: var(--radius) !important;
     box-shadow: 0 2px 6px rgba(0,0,0,0.15) !important;
     color: var(--ink) !important;
-    pointer-events: auto !important;
-}
-[data-testid="stHeader"] button {
-    background: var(--bg) !important;
-    border: 1px solid var(--line) !important;
-    border-radius: var(--radius) !important;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1) !important;
 }
 
 .block-container {
-    /* Push content right to the top to sit flush with browser chrome.
-       The mode bar will sit here. */
-    padding-top: 12px !important;
+    /* Push content right to the top since we hid the header */
+    padding-top: 2rem !important;
     padding-bottom: 24px !important;
     padding-left: 24px !important;
     padding-right: 24px !important;
@@ -92,7 +71,7 @@ footer {visibility: hidden;}
 [class*="st-key-mode_switcher"] {
     margin-left: 40px !important;
     position: relative;
-    z-index: 1000005 !important;
+    z-index: 2147483647 !important;
 }
 
 button[kind="primary"] {
