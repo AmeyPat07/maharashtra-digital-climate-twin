@@ -8,7 +8,7 @@ Extreme Events, Results & Models).
 # ---- Imports ----
 import os
 import zipfile
-import urllib.request
+import requests
 import shutil
 import streamlit as st
 
@@ -17,17 +17,23 @@ BUNDLE_URL = "https://github.com/AmeyPat07/maharashtra-digital-climate-twin/rele
 
 def prepare_bundle():
     if os.path.exists(os.path.join(BUNDLE_DIR, "clim.npz")):
-        return True
+        return True, ""
 
     if os.path.exists(BUNDLE_DIR):
         shutil.rmtree(BUNDLE_DIR)
 
     try:
-        urllib.request.urlretrieve(BUNDLE_URL, "bundle.zip")
+        headers = {'User-Agent': 'Mozilla/5.0'}
+        response = requests.get(BUNDLE_URL, headers=headers, stream=True)
+        response.raise_for_status()
+
+        with open("bundle.zip", "wb") as f:
+            for chunk in response.iter_content(chunk_size=8192):
+                f.write(chunk)
+
         with zipfile.ZipFile("bundle.zip") as z:
             z.extractall(".")
 
-        # Rename if the zip contained a different top-level folder
         if not os.path.exists(BUNDLE_DIR):
             for item in os.listdir("."):
                 if item.startswith("ui_ready_bundle") and os.path.isdir(item):
@@ -36,13 +42,18 @@ def prepare_bundle():
 
         if os.path.exists("bundle.zip"):
             os.remove("bundle.zip")
-        return os.path.exists(os.path.join(BUNDLE_DIR, "clim.npz"))
-    except Exception as e:
-        print(f"Error: {e}")
-        return False
 
-if not prepare_bundle():
-    st.error("Data bundle missing or download failed. Please check GitHub Release v1.0.0 for ui_ready_bundle.zip")
+        if os.path.exists(os.path.join(BUNDLE_DIR, "clim.npz")):
+            return True, ""
+        else:
+            return False, "Extraction failed: clim.npz not found in bundle."
+
+    except Exception as e:
+        return False, str(e)
+
+is_ready, error_msg = prepare_bundle()
+if not is_ready:
+    st.error(f"Data bundle download failed: {error_msg}")
     st.stop()
 
 from dashboard.common.intro import mark_app_ready, show_intro_once
