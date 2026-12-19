@@ -41,15 +41,20 @@ def prepare_bundle():
 
         found = False
         for root, dirs, files in os.walk("temp_extract"):
+            # We found the actual data folder (not just an empty wrapper)
             if "clim.npz" in files:
                 if not os.path.exists(BUNDLE_DIR):
                     os.makedirs(BUNDLE_DIR)
+
+                # Move everything from THIS folder into BUNDLE_DIR
                 for item in os.listdir(root):
-                    dest = os.path.join(BUNDLE_DIR, item)
-                    if os.path.exists(dest):
-                        if os.path.isdir(dest): shutil.rmtree(dest)
-                        else: os.remove(dest)
-                    shutil.move(os.path.join(root, item), dest)
+                    source_item = os.path.join(root, item)
+                    dest_item = os.path.join(BUNDLE_DIR, item)
+
+                    if os.path.exists(dest_item):
+                        if os.path.isdir(dest_item): shutil.rmtree(dest_item)
+                        else: os.remove(dest_item)
+                    shutil.move(source_item, dest_item)
                 found = True
                 break
 
