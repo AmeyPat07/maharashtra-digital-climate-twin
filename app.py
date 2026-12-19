@@ -16,7 +16,8 @@ BUNDLE_DIR = "ui_ready_bundle"
 BUNDLE_URL = "https://github.com/AmeyPat07/maharashtra-digital-climate-twin/releases/download/v1.0.0/ui_ready_bundle.zip"
 
 def prepare_bundle():
-    if os.path.exists(os.path.join(BUNDLE_DIR, "clim.npz")):
+    target_file = os.path.join(BUNDLE_DIR, "clim.npz")
+    if os.path.exists(target_file):
         return True, ""
 
     if os.path.exists(BUNDLE_DIR):
@@ -24,37 +25,36 @@ def prepare_bundle():
 
     try:
         headers = {'User-Agent': 'Mozilla/5.0'}
-        response = requests.get(BUNDLE_URL, headers=headers, stream=True)
+        response = requests.get(BUNDLE_URL, headers=headers)
         response.raise_for_status()
 
         with open("bundle.zip", "wb") as f:
-            for chunk in response.iter_content(chunk_size=8192):
-                f.write(chunk)
+            f.write(response.content)
+
+        size_mb = os.path.getsize("bundle.zip") / (1024 * 1024)
+        if size_mb < 300:
+            return False, f"Downloaded zip is too small ({size_mb:.1f} MB). Check your GitHub Release."
 
         with zipfile.ZipFile("bundle.zip") as z:
-            z.extractall(".")
+            z.extractall("temp_extract")
 
-        # Robustly find where clim.npz landed
-        found_path = ""
-        for root, dirs, files in os.walk("."):
+        for root, dirs, files in os.walk("temp_extract"):
             if "clim.npz" in files:
-                found_path = root
+                # Move contents to BUNDLE_DIR
+                if not os.path.exists(BUNDLE_DIR):
+                    os.makedirs(BUNDLE_DIR)
+                for item in os.listdir(root):
+                    shutil.move(os.path.join(root, item), os.path.join(BUNDLE_DIR, item))
                 break
 
-        if found_path and found_path != BUNDLE_DIR:
-            # If we already have a (possibly broken) BUNDLE_DIR, remove it
-            if os.path.exists(BUNDLE_DIR) and found_path != BUNDLE_DIR:
-                shutil.rmtree(BUNDLE_DIR)
-            os.rename(found_path, BUNDLE_DIR)
-
+        if os.path.exists("temp_extract"):
+            shutil.rmtree("temp_extract")
         if os.path.exists("bundle.zip"):
             os.remove("bundle.zip")
 
-        if os.path.exists(os.path.join(BUNDLE_DIR, "clim.npz")):
+        if os.path.exists(target_file):
             return True, ""
-        else:
-            return False, "Extraction failed: clim.npz not found in bundle."
-
+        return False, "clim.npz not found in zip structure."
     except Exception as e:
         return False, str(e)
 
