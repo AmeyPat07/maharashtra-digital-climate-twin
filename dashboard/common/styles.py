@@ -47,9 +47,17 @@ footer {visibility: hidden;}
 [data-testid="stHeader"] {
     background: transparent !important;
     z-index: 1000001 !important;
+    pointer-events: none !important;
+}
+[data-testid="stHeader"] button, [data-testid="stHeader"] a {
+    pointer-events: auto !important;
 }
 [data-testid="stToolbar"] {
     background: transparent !important;
+    pointer-events: none !important;
+}
+[data-testid="stToolbar"] button {
+    pointer-events: auto !important;
 }
 [data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapseButton"] {
     visibility: visible !important;
@@ -59,6 +67,7 @@ footer {visibility: hidden;}
     border-radius: var(--radius) !important;
     box-shadow: 0 2px 6px rgba(0,0,0,0.15) !important;
     color: var(--ink) !important;
+    pointer-events: auto !important;
 }
 [data-testid="stHeader"] button {
     background: var(--bg) !important;
@@ -78,13 +87,12 @@ footer {visibility: hidden;}
 }
 
 /* ── Mode Switcher Buttons ── */
-/* Target the row of columns (the mode bar is the first element) 
-   and give it left margin to avoid the floating toggle button,
-   while raising its z-index above the transparent full-width header so it remains clickable */
-.block-container > div > div:first-child {
+/* Target the container by its key while raising its z-index
+   above the transparent full-width header so it remains clickable */
+[class*="st-key-mode_switcher"] {
     margin-left: 40px !important;
     position: relative;
-    z-index: 1000000 !important;
+    z-index: 1000005 !important;
 }
 
 button[kind="primary"] {
@@ -181,6 +189,7 @@ div:has(> iframe) > iframe {
     :root { --map-above: 310px; }
     [class*="st-key-map_slot_extreme"] { --map-h: clamp(360px, calc(100vh - 380px), 1100px); }
     .block-container { padding-left: 12px !important; padding-right: 12px !important; }
+    [class*="st-key-mode_switcher"] { margin-left: 0 !important; }
 }
 
 /* ── Reserved space ── */

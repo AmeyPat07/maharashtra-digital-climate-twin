@@ -12,6 +12,14 @@ import requests
 import shutil
 import streamlit as st
 
+# ---- Page config (Must be the first Streamlit command) ----
+st.set_page_config(
+    page_title="Maharashtra Digital Climate Twin",
+    page_icon="🌦️",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
 BUNDLE_DIR = "ui_ready_bundle"
 BUNDLE_URL = "https://github.com/AmeyPat07/maharashtra-digital-climate-twin/releases/download/v1.0.0/ui_ready_bundle.zip"
 
@@ -70,22 +78,20 @@ MODES = {
 }
 
 # ---- Page config ----
-st.set_page_config(
-    page_title="Maharashtra Digital Climate Twin",
-    page_icon="🌦️",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
+# Already set at the top of the file
+# st.set_page_config(...)
 
 
 # ---- Rendering ----
 def render_mode_switcher() -> None:
     """Row of buttons for choosing the tab; the current tab is drawn as the primary button."""
-    for column, (key, label) in zip(st.columns(len(MODES)), MODES.items()):
-        with column:
-            if st.button(label, type="primary" if st.session_state.mode == key else "secondary", width="stretch"):
-                st.session_state.mode = key
-                st.rerun()
+    with st.container(key="mode_switcher"):
+        cols = st.columns(len(MODES))
+        for i, (key, label) in enumerate(MODES.items()):
+            with cols[i]:
+                if st.button(label, type="primary" if st.session_state.mode == key else "secondary", use_container_width=True, key=f"mode_{key}"):
+                    st.session_state.mode = key
+                    st.rerun()
 
 
 def render_tab(mode: str, choices: SidebarChoices) -> None:
