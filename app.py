@@ -9,28 +9,41 @@ Extreme Events, Results & Models).
 import os
 import zipfile
 import urllib.request
-
 import shutil
+import streamlit as st
 
 BUNDLE_DIR = "ui_ready_bundle"
-BUNDLE_URL = "https://github.com/AmeyPat07/maharashtra-digital-climate-twin/releases/latest/download/ui_ready_bundle.zip"
+BUNDLE_URL = "https://github.com/AmeyPat07/maharashtra-digital-climate-twin/releases/download/v1.0.0/ui_ready_bundle.zip"
 
-# Check if bundle exists AND is complete (contains clim.npz)
-if not os.path.exists(BUNDLE_DIR) or not os.path.exists(os.path.join(BUNDLE_DIR, "clim.npz")):
+def prepare_bundle():
+    if os.path.exists(os.path.join(BUNDLE_DIR, "clim.npz")):
+        return True
+
     if os.path.exists(BUNDLE_DIR):
-        print("Bundle folder exists but is incomplete. Deleting and redownloading...")
         shutil.rmtree(BUNDLE_DIR)
 
-    print("Downloading ui_ready_bundle from GitHub Releases...")
     try:
         urllib.request.urlretrieve(BUNDLE_URL, "bundle.zip")
         with zipfile.ZipFile("bundle.zip") as z:
             z.extractall(".")
-        os.remove("bundle.zip") if os.path.exists("bundle.zip") else None
-        print("Bundle ready.")
+
+        # Rename if the zip contained a different top-level folder
+        if not os.path.exists(BUNDLE_DIR):
+            for item in os.listdir("."):
+                if item.startswith("ui_ready_bundle") and os.path.isdir(item):
+                    os.rename(item, BUNDLE_DIR)
+                    break
+
+        if os.path.exists("bundle.zip"):
+            os.remove("bundle.zip")
+        return os.path.exists(os.path.join(BUNDLE_DIR, "clim.npz"))
     except Exception as e:
-        print(f"Download failed: {e}")
-import streamlit as st
+        print(f"Error: {e}")
+        return False
+
+if not prepare_bundle():
+    st.error("Data bundle missing or download failed. Please check GitHub Release v1.0.0 for ui_ready_bundle.zip")
+    st.stop()
 
 from dashboard.common.intro import mark_app_ready, show_intro_once
 from dashboard.common.sidebar import SidebarChoices, render_sidebar
